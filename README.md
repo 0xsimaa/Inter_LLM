@@ -1,25 +1,36 @@
 # Local LLM development agent
 
-**Phase 1 · Architecture review**  
-This workspace contains the proposed design, host assessment and implementation plan. Installation, service configuration and deployment are pending review.
+**Phase 2B · Design and offline validation.** This project aims to help developers inspect a chosen repository, propose changes, run checks in disposable workspaces and review the exact changes before publication. The current checkout contains design documents, inactive configuration examples and local verification tools. It has no runnable agent or web endpoint.
 
-The proposed agent gives an authenticated user a project picker, a live task timeline and a report backed by file changes and command results. A local coding model proposes typed operations. FastAPI authorizes each operation and a dedicated runner executes it in an isolated Docker job.
+## How the proposed agent works
 
-## Decisions to review
+An authenticated web client submits a task to FastAPI. A private llama.cpp instance proposes structured actions. The API checks the user's rights, the selected project, the operation and the budget. A dedicated runner would execute authorized operations in a separate rootless Docker engine using gVisor.
 
-- **Repository writes** — Give the job a filtered snapshot of one selected project. Run builds and tests on disposable copies. Review the exact Git diff before a separately authorized publisher updates an exclusively managed checkout.
-- **Isolation** — Qualify a dedicated rootless Docker daemon with gVisor. Keep Docker administration out of the web application, model and jobs. Review a dedicated VM worker if the proposed controls cannot be enforced together.
-- **Capacity** — The i7-8665U has four physical cores and integrated graphics. Available RAM ranged from 4.62 to 5.37 GiB with zero swap. Begin with a CPU-only 1.5B inference trial when memory permits. The 3B model plus one job has a proposed cold-start budget of 7.25 GiB including host reserve.
-- **Access** — Start with loopback HTTPS. Public access depends on verified isolation, service bindings, authentication, recovery and explicit deployment approval.
+Jobs receive a filtered snapshot. Test writes expire with the job. A separate publisher would require a fresh approval tied to the final diff, recheck the original checkout and record the outcome. Only the runner would have access to the worker engine socket. See the [architecture and data flow](ARCHITECTURE.md), [security contract](SECURITY.md) and [threat model](THREAT_MODEL.md).
 
-## Review documents
+## Safe local demonstration
 
-| Document | Contents |
+Review the checkout first. Run these commands as an ordinary user in the repository root with Python 3.14 on Linux. They use the Python standard library. Temporary fixtures stay under the test directory and are cleaned up after the tests.
+
+```sh
+python -I -B scripts/phase-2b/validate.py
+python -I -B scripts/phase-2b/check_tree.py
+python -I -B -m unittest discover -s tests/phase-2b -v
+```
+
+The validator checks six locked examples. The tests exercise policy rejection and local file handling. Two skipped integration checks require separate host evidence. The demonstration needs neither a model nor engine access. Keep the examples inactive. Treat diagnostics from the optional host and package tools as private.
+
+## Implementation status and limitations
+
+| Available now | Requires later commissioning |
 | --- | --- |
-| [Hardware assessment](docs/HARDWARE.md) | Host observations, port and runtime uncertainties, model trial and memory budget |
-| [Architecture](ARCHITECTURE.md) | System and data-flow diagrams, service responsibilities, networks, Docker isolation and repository lifecycle |
-| [Threat model](THREAT_MODEL.md) | Assets, trust boundaries, attack surface, mitigations and residual risks |
-| [Security contract](SECURITY.md) | Authentication, tool authorization, human approval, resource limits and cancellation |
-| [Implementation plan](docs/IMPLEMENTATION_PLAN.md) | Phases 2–8, acceptance evidence, reporting and release criteria |
+| Worker identity, storage and resource designs | A dedicated account, independent Docker daemon, quota evidence and a verified gVisor runtime |
+| Offline template checks and package-cache inspection | Approved installation artifacts and current release verification |
+| Snapshot, approval, reporting and cancellation specifications | Importer, runner, tool gateway, publisher and durable task management |
+| CPU inference budget and acceptance plan | Local model benchmarks, authenticated UI, live events and report exports |
 
-The first implementation decision is whether to proceed with the snapshot and approval model. Before commissioning, confirm actual host listeners, running Docker configuration, model terms and runtime compatibility. AppArmor was inactive during inspection.
+Deployment prerequisites include Linux user namespaces, independent subordinate IDs, cgroup v2 delegation, mandatory confinement, offline job networking and adequate memory for the selected profile. Runtime enforcement and model performance remain unverified. See [hardware sizing](docs/HARDWARE.md), the [implementation plan](docs/IMPLEMENTATION_PLAN.md) and the [Phase 2B review](docs/phase-2b/README.md).
+
+## Release and reporting
+
+Public release is blocked pending review of repository history, contributor privacy and distribution terms. No project license has been selected. Consult the [public release audit](docs/security/PUBLIC_RELEASE_AUDIT.md). Report sensitive findings privately through an owner-approved channel. Exclude personal identifiers, credentials and raw host logs from issues and pull requests.

@@ -1,0 +1,26 @@
+{
+  "labels": ["io.interllm.stage=TEMPLATE — NOT INSTALLED OR ACTIVATED"],
+  "hosts": ["unix:///run/user/@WORKER_UID@/interllm/docker.sock"],
+  "rootless": true,
+  "group": "0",
+  "data-root": "/var/lib/interllm-worker/docker",
+  "exec-root": "/run/user/@WORKER_UID@/interllm/exec",
+  "pidfile": "/run/user/@WORKER_UID@/interllm/engine.pid",
+  "exec-opts": ["native.cgroupdriver=systemd"],
+  "default-runtime": "runsc",
+  "runtimes": {
+    "runsc": {
+      "path": "/opt/interllm/bin/runsc",
+      "runtimeArgs": ["--platform=systrap", "--network=none", "--rootless=true"]
+    }
+  },
+  "bridge": "none",
+  "iptables": false,
+  "ip6tables": false,
+  "ip-forward": false,
+  "ip-masq": false,
+  "userland-proxy": false,
+  "no-new-privileges": true,
+  "live-restore": false,
+  "log-driver": "none"
+}

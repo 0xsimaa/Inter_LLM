@@ -1,0 +1,33 @@
+{
+  "status": "TEMPLATE — NOT INSTALLED OR ACTIVATED",
+  "active_tasks": 1,
+  "queued_per_user": 1,
+  "queued_total": 4,
+  "job": {
+    "cpu_millicores": 1000,
+    "memory_mib": 1024,
+    "swap_mib": 0,
+    "pids": 96,
+    "nofile": 256,
+    "workspace_mib": 256,
+    "temp_mib": 64,
+    "shm_mib": 32
+  },
+  "task": {
+    "snapshot_mib": 64,
+    "source_entries": 10000,
+    "single_file_mib": 2,
+    "persistent_mib": 512,
+    "command_seconds": 90,
+    "total_seconds": 1200,
+    "display_bytes": 32768,
+    "terminate_bytes": 2097152
+  },
+  "admission": {
+    "mode": "sequential",
+    "host_reserve_mib": 2048,
+    "control_mib": 768,
+    "runtime_mib": 512,
+    "model_mib": 2048
+  }
+}

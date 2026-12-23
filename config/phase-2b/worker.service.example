@@ -1,0 +1,23 @@
+# TEMPLATE — NOT INSTALLED OR ACTIVATED
+[Unit]
+Description=InterLLM isolated worker engine
+ConditionUser=interllm-worker
+ConditionPathExists=/etc/interllm-worker/daemon.json
+
+[Service]
+Type=simple
+# Hard stop even if the example is copied into a user unit directory.
+ExecCondition=/usr/bin/false
+EnvironmentFile=/etc/interllm-worker/worker.env
+RuntimeDirectory=interllm
+RuntimeDirectoryMode=0700
+UMask=0077
+Delegate=cpu memory pids
+CPUQuota=150%
+MemoryMax=1536M
+MemorySwapMax=0
+TasksMax=288
+ExecStart=/usr/bin/env -i HOME=%h USER=%u LOGNAME=%u PATH=/usr/bin XDG_RUNTIME_DIR=%t DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus DOCKERD_ROOTLESS_ROOTLESSKIT_NET=${DOCKERD_ROOTLESS_ROOTLESSKIT_NET} DOCKERD_ROOTLESS_ROOTLESSKIT_PORT_DRIVER=${DOCKERD_ROOTLESS_ROOTLESSKIT_PORT_DRIVER} /usr/bin/dockerd-rootless.sh --config-file=/etc/interllm-worker/daemon.json
+Restart=no
+KillMode=control-group
+TimeoutStopSec=20

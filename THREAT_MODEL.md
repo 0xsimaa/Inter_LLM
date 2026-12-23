@@ -14,9 +14,9 @@ The local operator controls provisioning, memberships, release digests, policy a
 
 1. **A writable live mount defeats file approval.** Repository code can write any file visible to its process. Supply disposable copies and require a separate exact-manifest approval for publication.
 2. **The engine client is privileged.** Rootless operation still gives the client broad authority over its account. Dedicate an OS identity, daemon and data directory to the runner. Give that identity access only to the worker's assets.
-3. **The runtime profile needs proof.** AppArmor is inactive in the observed kernel and the proposed gVisor combination is unqualified. Require verified isolation for public jobs or move the worker into a separately reviewed VM.
+3. **The runtime profile needs proof.** The pilot lacks verified mandatory confinement and a qualified gVisor combination. Require verified isolation for public jobs or move the worker into a separately reviewed VM.
 4. **Execution evidence has limits.** A repository controls its own tests and their output. Record the actual command, revision, exit and independently observed resource state. Use operator-maintained checks for claims requiring independent verification.
-5. **Memory pressure affects the entire laptop.** About 5 GiB was available with zero swap. Keep one active task, reserve capacity for the host and refuse work before memory pressure threatens the control services.
+5. **Memory pressure affects the entire laptop.** Observed headroom fell below the pilot budget. Keep one active task, reserve capacity for the host and refuse work before memory pressure threatens the control services.
 
 ## Attack surface and controls
 

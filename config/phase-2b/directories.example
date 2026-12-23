@@ -1,0 +1,15 @@
+{
+  "status": "TEMPLATE — NOT INSTALLED OR ACTIVATED",
+  "directories": {
+    "/etc/interllm-worker": ["root", "interllm-worker", "0750"],
+    "/var/lib/interllm-worker": ["root", "interllm-worker", "0750"],
+    "/var/lib/interllm-worker/home": ["interllm-worker", "interllm-worker", "0700"],
+    "/var/lib/interllm-worker/home/.config/docker": ["interllm-worker", "interllm-worker", "0700"],
+    "/var/lib/interllm-worker/docker": ["interllm-worker", "interllm-worker", "0700"],
+    "/var/lib/interllm-worker/tasks": ["interllm-worker", "interllm-worker", "0700"],
+    "/var/lib/interllm-worker/quarantine": ["interllm-worker", "interllm-worker", "0700"],
+    "/run/user/@WORKER_UID@/interllm": ["interllm-worker", "interllm-worker", "0700"],
+    "/var/lib/interllm-api/audit": ["interllm-api", "interllm-api", "0700"],
+    "/var/lib/interllm-api/artifacts": ["interllm-api", "interllm-api", "0700"]
+  }
+}

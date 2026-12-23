@@ -62,3 +62,9 @@ Persist cancellation, revoke the task lease and pending approvals, stop inferenc
 Serialize cancellation with publication. Before the publication commit point, abort or recover the journal. After a verified commit, report the already applied changes. Keep uncertain jobs in cleanup or recovery status and block affected scheduling until reconciled. On startup reconcile durable leases, publisher receipts, pending approvals and runner-owned jobs before accepting more work.
 
 Audit relative paths, safe reason codes, operation digests, decisions, resource signals, durations and sanitized outcomes. Filter secrets, host identifiers, terminal control characters and internal traces before storage, display or model input. Keep private source artifacts access-controlled separately from logs. If the audit ledger becomes unavailable, halt new operations and preserve cleanup and recovery.
+
+## Responsible reporting and contributions
+
+Keep security reports private. Use an owner-approved private reporting channel once available. If a private channel is unavailable, request one without posting technical details. Include the affected revision, impact and redacted evidence. Keep credentials, personal information, task data, local diagnostic logs and repository contents out of public tickets.
+
+Review changes to templates, release checks and deployment plans independently. Use disposable environments for reviewed contributions. Treat all pull-request code and generated artifacts as untrusted. The [release audit](docs/security/PUBLIC_RELEASE_AUDIT.md) specifies the repository controls required before publication.
