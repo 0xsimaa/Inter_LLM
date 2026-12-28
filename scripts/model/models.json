@@ -1,0 +1,24 @@
+{
+  "default": "qwen2.5-coder-1.5b-q4km",
+  "models": {
+    "qwen2.5-coder-1.5b-q4km": {
+      "file": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+      "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "size": 1117320768,
+      "license": "Apache-2.0",
+      "source": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF @ f86cb2c1 (SHA-256 from the Hugging Face LFS metadata)",
+      "min_available_mib": 3000
+    },
+    "qwen2.5-coder-3b-q4km": {
+      "file": "qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF/resolve/f74adce6aa16316c625447af059dbebe4983757c/qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+      "sha256": "724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7",
+      "size": 2104932800,
+      "license": "Qwen Research License (not Apache-2.0; review its terms before use)",
+      "license_ack_required": true,
+      "min_available_mib": 5000,
+      "source": "Qwen/Qwen2.5-Coder-3B-Instruct-GGUF @ f74adce6 (SHA-256 from the Hugging Face LFS metadata)"
+    }
+  }
+}

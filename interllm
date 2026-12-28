@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""interllm - command-line management for a local InterLLM installation.
+
+  ./interllm start | stop | restart | status | health | logs
+  ./interllm init | add-project DIR | pick-project | refresh-project NAME | list-projects | remove-project NAME
+  ./interllm approve PROPOSAL.json | models list|install|select|remove | backup | restore FILE
+  ./interllm create-user | list-users | reset-password USER | doctor | version | update | uninstall | repair | sandbox-status
+
+Everything runs as YOUR user on this computer. Nothing here uses sudo, Docker or a network service other than the loopback address."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+LOCAL_DIR = ROOT / "scripts" / "local"
+SERVICE = {"start": "up", "stop": "down", "status": "status", "health": "health", "logs": "logs"}
+LOCAL = {"init", "add-project", "pick-project", "refresh-project", "reset-password", "mfa-enroll", "mfa-remove", "list-users", "create-user", "approve", "version", "update", "uninstall",
+         "list-projects", "remove-project", "backup", "restore", "doctor", "models", "sandbox-status", "repair"}
+NEEDS_INSTALL = set(SERVICE) | {"restart"}
+
+
+def installed() -> bool:
+    sys.path.insert(0, str(LOCAL_DIR))
+    from layout import Layout
+    return Layout.resolve().installed()
+
+
+def main(args: list[str]) -> int:
+    if not args or args[0] in ("-h", "--help", "help"):
+        print(__doc__); return 0 if args else 2
+    cmd, rest = args[0], args[1:]
+    py = sys.executable
+    if cmd in NEEDS_INSTALL and not installed():
+        print("InterLLM is not installed yet. Run ./install.sh first (no administrator rights are needed).", file=sys.stderr); return 2
+    if cmd == "doctor" and not installed():
+        print("Not installed yet; checking this computer against the installer's requirements (nothing is changed):\n")
+        os.execv(py, [py, "-I", "-B", str(ROOT / "scripts" / "install" / "install.py"), "--dry-run"])
+    if cmd == "restart":
+        subprocess.run([py, "-I", "-B", str(LOCAL_DIR / "services.py"), "down"])
+        os.execv(py, [py, "-I", "-B", str(LOCAL_DIR / "services.py"), "up"])
+    if cmd in SERVICE:
+        os.execv(py, [py, "-I", "-B", str(LOCAL_DIR / "services.py"), SERVICE[cmd], *rest])
+    if cmd in LOCAL:
+        os.execv(py, [py, "-I", "-B", str(LOCAL_DIR / "cli.py"), cmd, *rest])
+    print(f"interllm: unknown command {cmd!r}\n", file=sys.stderr); print(__doc__, file=sys.stderr); return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
