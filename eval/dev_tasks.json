@@ -1,0 +1,319 @@
+{
+ "name": "dev",
+ "version": 1,
+ "tasks": [
+  {
+   "id": "d01",
+   "fixture": "dev_inventory",
+   "category": "add_method",
+   "prompt": "In inventory/store.py add a method remove_item(self, sku) to Store that deletes the item with that sku and returns it. Do not change the other methods.",
+   "expect_files": {
+    "inventory/store.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "inventory/store.py",
+     "name": "Store.remove_item",
+     "min_params": 2,
+     "max_params": 2
+    },
+    {
+     "t": "body",
+     "file": "inventory/store.py",
+     "name": "Store.remove_item",
+     "any": [
+      "\\.pop\\(|del "
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d02",
+   "fixture": "dev_inventory",
+   "category": "add_function",
+   "prompt": "In inventory/pricing.py add a function bulk_discount(price, qty) that returns the price reduced by 10 percent when qty is 10 or more, otherwise the price unchanged.",
+   "expect_files": {
+    "inventory/pricing.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "inventory/pricing.py",
+     "name": "bulk_discount",
+     "min_params": 2,
+     "max_params": 2
+    },
+    {
+     "t": "body",
+     "file": "inventory/pricing.py",
+     "name": "bulk_discount",
+     "any": [
+      "10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d03",
+   "fixture": "dev_inventory",
+   "category": "modify",
+   "prompt": "In inventory/pricing.py change with_tax so that it rounds its result to 2 decimal places. Keep the signature.",
+   "expect_files": {
+    "inventory/pricing.py": "modify"
+   },
+   "may_change": {
+    "inventory/pricing.py": [
+     "with_tax"
+    ]
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "inventory/pricing.py",
+     "name": "with_tax",
+     "min_params": 1,
+     "max_params": 2
+    },
+    {
+     "t": "body",
+     "file": "inventory/pricing.py",
+     "name": "with_tax",
+     "any": [
+      "round\\("
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d04",
+   "fixture": "dev_inventory",
+   "category": "docs",
+   "prompt": "Add a 'Usage' section to README.md that explains the two command-line subcommands, list and value. Keep all existing text.",
+   "expect_files": {
+    "README.md": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "text",
+     "file": "README.md",
+     "all": [
+      "(?i)usage",
+      "(?i)\\blist\\b",
+      "(?i)\\bvalue\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d05",
+   "fixture": "dev_inventory",
+   "category": "add_method",
+   "prompt": "In inventory/models.py add a method total(self) to Item that returns price multiplied by qty.",
+   "expect_files": {
+    "inventory/models.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "inventory/models.py",
+     "name": "Item.total",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "inventory/models.py",
+     "name": "Item.total",
+     "any": [
+      "price\\s*\\*\\s*self\\.qty|self\\.price\\s*\\*\\s*self\\.qty|qty\\s*\\*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d06",
+   "fixture": "dev_inventory",
+   "category": "add_function",
+   "prompt": "In inventory/report.py add a function format_total(store) that returns the text 'Total value: ' followed by store.total_value() formatted with two decimals.",
+   "expect_files": {
+    "inventory/report.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "inventory/report.py",
+     "name": "format_total",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "inventory/report.py",
+     "name": "format_total",
+     "any": [
+      "Total value"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d07",
+   "fixture": "dev_inventory",
+   "category": "multi_file",
+   "prompt": "Add a method count(self) to Store in inventory/store.py that returns the number of items, and mention count() in README.md.",
+   "expect_files": {
+    "inventory/store.py": "modify",
+    "README.md": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "inventory/store.py",
+     "name": "Store.count",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "inventory/store.py",
+     "name": "Store.count",
+     "any": [
+      "len\\("
+     ]
+    },
+    {
+     "t": "text",
+     "file": "README.md",
+     "all": [
+      "count\\("
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d08",
+   "fixture": "dev_inventory",
+   "category": "cli",
+   "prompt": "In inventory/cli.py add a third subcommand named low that prints the low-stock items using store.low_stock().",
+   "expect_files": {
+    "inventory/cli.py": "modify"
+   },
+   "may_change": {
+    "inventory/cli.py": [
+     "main"
+    ]
+   },
+   "checks": [
+    {
+     "t": "text",
+     "file": "inventory/cli.py",
+     "all": [
+      "add_parser\\(\\s*[\\\"']low[\\\"']",
+      "low_stock\\("
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d09",
+   "fixture": "dev_inventory",
+   "category": "new_file",
+   "prompt": "Create a new file tests/test_pricing.py with one test function that checks apply_discount(100, 10) is 90.",
+   "expect_files": {
+    "tests/test_pricing.py": "add"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "tests/test_pricing.py",
+     "name": "test_apply_discount",
+     "min_params": 0,
+     "max_params": 0
+    },
+    {
+     "t": "text",
+     "file": "tests/test_pricing.py",
+     "all": [
+      "apply_discount",
+      "90"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "fixture": "dev_inventory",
+   "category": "modify",
+   "prompt": "In inventory/store.py change the default threshold of Store.low_stock from 5 to 3.",
+   "expect_files": {
+    "inventory/store.py": "modify"
+   },
+   "may_change": {
+    "inventory/store.py": [
+     "Store.low_stock"
+    ]
+   },
+   "checks": [
+    {
+     "t": "default",
+     "file": "inventory/store.py",
+     "name": "Store.low_stock",
+     "param": "threshold",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "d11",
+   "fixture": "dev_inventory",
+   "category": "explain",
+   "prompt": "Explain what inventory/pricing.py does. Do not modify any files.",
+   "expect_files": {},
+   "may_change": {},
+   "checks": [
+    {
+     "t": "explain",
+     "terms_any": [
+      "discount",
+      "tax"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d12",
+   "fixture": "dev_inventory",
+   "category": "add_function",
+   "prompt": "In inventory/report.py add a function format_low(store, threshold=5) that returns a newline-joined string of format_row for each low-stock item.",
+   "expect_files": {
+    "inventory/report.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "inventory/report.py",
+     "name": "format_low",
+     "min_params": 1,
+     "max_params": 2
+    },
+    {
+     "t": "body",
+     "file": "inventory/report.py",
+     "name": "format_low",
+     "any": [
+      "low_stock|qty\\s*<"
+     ]
+    }
+   ]
+  }
+ ]
+}

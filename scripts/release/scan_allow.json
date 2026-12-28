@@ -1,0 +1,50 @@
+{
+ "line_markers": [
+  "hunter2hunter2",
+  "eyJhbGciOiJIUzI1NiJ9.eyJzdWIi",
+  "svc:"
+ ],
+ "ignore": [
+  {
+   "file": "backend/tests/test_core.py",
+   "kind": "private network address"
+  },
+  {
+   "file": "backend/tests/test_api.py",
+   "kind": "private network address"
+  },
+  {
+   "file": "backend/tests/test_model_sandbox.py",
+   "kind": "private network address"
+  },
+  {
+   "file": "backend/tests/test_auth_local.py",
+   "kind": "private network address"
+  },
+  {
+   "file": "backend/tests/fakes.py",
+   "kind": "e-mail address"
+  },
+  {
+   "file": "backend/tests/test_runner.py",
+   "kind": "e-mail address"
+  },
+  {
+   "file": "backend/tests/test_protected.py",
+   "kind": "e-mail address"
+  },
+  {
+   "file": "backend/tests/test_localproject.py",
+   "kind": "personal home path"
+  },
+  {
+   "file": "backend/tests/test_protected.py",
+   "kind": "credential-like content"
+  },
+  {
+   "file": "backend/tests/test_repo_hygiene.py",
+   "kind": "private network address"
+  }
+ ],
+ "_why": "Every entry is a deliberate test fixture (systemd user@UID unit names, SSRF private-address inputs, synthetic credentials) or upstream third-party text. Nothing here is a real person's data."
+}

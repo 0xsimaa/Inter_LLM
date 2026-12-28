@@ -1,0 +1,77 @@
+name: ci
+# Ordinary pull requests run with a read-only token and no secrets (plain `pull_request`, never `pull_request_target`).
+# GitHub-hosted runners only. Actions are pinned to the commit their tag pointed at when reviewed.
+# Nothing here downloads a language model, builds llama.cpp or runs project code: those checks are done by hand before a release.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.13" }
+      - name: Locked, hash-verified dependencies
+        run: python -m venv .venv && .venv/bin/pip install --require-hashes --no-deps -r backend/requirements.lock
+      - name: Backend tests
+        run: .venv/bin/python -B -m pytest backend/tests -q
+      - name: Static analysis (ruff, bandit)
+        run: |
+          python -m venv /tmp/tools && /tmp/tools/bin/pip install -q ruff bandit
+          /tmp/tools/bin/ruff check backend scripts --select E9,F63,F7,F82,F401,F841
+          /tmp/tools/bin/bandit -q -r backend/app backend/publisher scripts -lll
+      - name: Secret, personal-data and documentation checks
+        run: |
+          python3 -I -B scripts/release/scan_secrets.py
+          python3 -I -B scripts/release/check_docs.py
+      - name: SBOM
+        run: python3 -I scripts/release/make_sbom.py sbom.cdx.json
+      - name: Dependency advisories (production lock)
+        run: python -m venv /tmp/audit && /tmp/audit/bin/pip install -q pip-audit && /tmp/audit/bin/pip-audit -r backend/requirements.runtime.lock --no-deps --disable-pip
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: "22" }
+      - run: cd frontend && npm ci --ignore-scripts && npm run typecheck && npm run build
+      - run: cd frontend && npm audit
+  install-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: "22" }
+      - name: Plan only
+        run: INTERLLM_HOME="$RUNNER_TEMP/ill" ./install.sh --dry-run
+      - name: Install without the model and llama.cpp
+        run: INTERLLM_HOME="$RUNNER_TEMP/ill" ./install.sh --yes --no-model --no-llama
+      - name: Installed runtime answers
+        run: INTERLLM_HOME="$RUNNER_TEMP/ill" ./interllm version
+      - name: Release archive builds, verifies and contains no private material
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          python3 -I -B scripts/release/make_release_archive.py "$RUNNER_TEMP/release"
+          (cd "$RUNNER_TEMP/release" && sha256sum -c SHA256SUMS)
+  shell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - run: shellcheck -S warning install.sh scripts/model/build_llama.sh scripts/run_local.sh scripts/run_model.sh

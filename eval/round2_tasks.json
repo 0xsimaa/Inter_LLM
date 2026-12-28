@@ -1,0 +1,322 @@
+{
+ "name": "round2",
+ "version": 1,
+ "note": "Written after the first held-out run, before ANY run on this set. Different fixture and different tasks. Run once, after the post-run-1 fixes.",
+ "tasks": [
+  {
+   "id": "r01",
+   "fixture": "round2_recipes",
+   "category": "add_method",
+   "prompt": "In recipes/pantry.py add a method remove(self, ingredient, amount) to Pantry that lowers the stock by amount but never below zero.",
+   "expect_files": {
+    "recipes/pantry.py": "modify"
+   },
+   "may_change": {
+    "recipes/pantry.py": []
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "recipes/pantry.py",
+     "name": "Pantry.remove",
+     "min_params": 2,
+     "max_params": 3
+    },
+    {
+     "t": "body",
+     "file": "recipes/pantry.py",
+     "name": "Pantry.remove",
+     "any": [
+      "max\\(|<\\s*0|>=|if "
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r02",
+   "fixture": "round2_recipes",
+   "category": "add_function",
+   "prompt": "In recipes/scaling.py add a function halve(quantity) that returns half of quantity.",
+   "expect_files": {
+    "recipes/scaling.py": "modify"
+   },
+   "may_change": {
+    "recipes/scaling.py": []
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "recipes/scaling.py",
+     "name": "halve",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "recipes/scaling.py",
+     "name": "halve",
+     "any": [
+      "/\\s*2|\\*\\s*0\\.5|scale_quantity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r03",
+   "fixture": "round2_recipes",
+   "category": "modify",
+   "prompt": "In recipes/scaling.py change the default of places in round_quantity from 1 to 2.",
+   "expect_files": {
+    "recipes/scaling.py": "modify"
+   },
+   "may_change": {
+    "recipes/scaling.py": [
+     "round_quantity"
+    ]
+   },
+   "checks": [
+    {
+     "t": "default",
+     "file": "recipes/scaling.py",
+     "name": "round_quantity",
+     "param": "places",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "r04",
+   "fixture": "round2_recipes",
+   "category": "docs",
+   "prompt": "Add a 'Pantry' section to README.md explaining that can_make checks whether every ingredient of a recipe is in stock. Keep all existing text.",
+   "expect_files": {
+    "README.md": "modify"
+   },
+   "may_change": {
+    "README.md": []
+   },
+   "checks": [
+    {
+     "t": "text",
+     "file": "README.md",
+     "all": [
+      "Pantry",
+      "can_make"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r05",
+   "fixture": "round2_recipes",
+   "category": "add_method",
+   "prompt": "Add a method total_quantity(self) to the Recipe class in recipes/models.py that returns the sum of all ingredient quantities.",
+   "expect_files": {
+    "recipes/models.py": "modify"
+   },
+   "may_change": {
+    "recipes/models.py": []
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "recipes/models.py",
+     "name": "Recipe.total_quantity",
+     "min_params": 0,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "recipes/models.py",
+     "name": "Recipe.total_quantity",
+     "any": [
+      "sum\\("
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r06",
+   "fixture": "round2_recipes",
+   "category": "multi_file",
+   "prompt": "Add a function is_empty(items) to recipes/shopping.py that returns True when items has no entries, and mention is_empty in README.md.",
+   "expect_files": {
+    "recipes/shopping.py": "modify",
+    "README.md": "modify"
+   },
+   "may_change": {
+    "recipes/shopping.py": [],
+    "README.md": []
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "recipes/shopping.py",
+     "name": "is_empty",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "text",
+     "file": "README.md",
+     "all": [
+      "is_empty"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r07",
+   "fixture": "round2_recipes",
+   "category": "cli",
+   "prompt": "In recipes/cli.py add a subcommand named missing that takes a recipe name and prints missing_items(Pantry(), BOOK[name]) using the functions imported from recipes.shopping and recipes.pantry.",
+   "expect_files": {
+    "recipes/cli.py": "modify"
+   },
+   "may_change": {
+    "recipes/cli.py": [
+     "main"
+    ]
+   },
+   "checks": [
+    {
+     "t": "text",
+     "file": "recipes/cli.py",
+     "all": [
+      "add_parser\\(\\s*[\\\"']missing[\\\"']",
+      "missing_items\\("
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r08",
+   "fixture": "round2_recipes",
+   "category": "new_file",
+   "prompt": "Create a new file tests/test_pantry.py with one test that adds 3 egg to a Pantry and checks that amount('egg') equals 3.",
+   "expect_files": {
+    "tests/test_pantry.py": "add"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "text",
+     "file": "tests/test_pantry.py",
+     "all": [
+      "Pantry",
+      "amount",
+      "3"
+     ]
+    },
+    {
+     "t": "text",
+     "file": "tests/test_pantry.py",
+     "all": [
+      "def test_"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r09",
+   "fixture": "round2_recipes",
+   "category": "modify",
+   "prompt": "In recipes/shopping.py make format_list put the quantity in parentheses, like '- flour (200)' instead of '- flour: 200'.",
+   "expect_files": {
+    "recipes/shopping.py": "modify"
+   },
+   "may_change": {
+    "recipes/shopping.py": [
+     "format_list"
+    ]
+   },
+   "checks": [
+    {
+     "t": "body",
+     "file": "recipes/shopping.py",
+     "name": "format_list",
+     "any": [
+      "\\(\\{qty\\}\\)|\\(\\{q\\}\\)|\\(\\{.*\\}\\)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r10",
+   "fixture": "round2_recipes",
+   "category": "add_method",
+   "prompt": "Add a method scaled(self, factor) to the Recipe class in recipes/models.py that returns a new Recipe with the same name, servings times factor, and every ingredient quantity multiplied by factor.",
+   "expect_files": {
+    "recipes/models.py": "modify"
+   },
+   "may_change": {
+    "recipes/models.py": []
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "recipes/models.py",
+     "name": "Recipe.scaled",
+     "min_params": 1,
+     "max_params": 2
+    },
+    {
+     "t": "body",
+     "file": "recipes/models.py",
+     "name": "Recipe.scaled",
+     "any": [
+      "Recipe\\("
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r11",
+   "fixture": "round2_recipes",
+   "category": "multi_file",
+   "prompt": "Add an integer field calories (default 0) to the Recipe dataclass in recipes/models.py, and add a function total_calories(recipes) to recipes/scaling.py that sums the calories of all recipes.",
+   "expect_files": {
+    "recipes/models.py": "modify",
+    "recipes/scaling.py": "modify"
+   },
+   "may_change": {
+    "recipes/models.py": [],
+    "recipes/scaling.py": []
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "recipes/scaling.py",
+     "name": "total_calories",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "text",
+     "file": "recipes/models.py",
+     "all": [
+      "calories\\s*:\\s*int\\s*=\\s*0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r12",
+   "fixture": "round2_recipes",
+   "category": "explain",
+   "prompt": "Explain what recipes/shopping.py does. Do not modify any files.",
+   "expect_files": {},
+   "may_change": {},
+   "checks": [
+    {
+     "t": "explain",
+     "terms_any": [
+      "missing",
+      "shopping",
+      "list"
+     ]
+    }
+   ]
+  }
+ ]
+}

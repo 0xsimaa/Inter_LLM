@@ -1,0 +1,27 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste** passwords, approval keys, tokens, `.env` files, private repository contents, prompts that contain sensitive data, or personal file-system paths. Redact logs before posting. Security problems go through private vulnerability reporting, not here.
+  - type: input
+    id: version
+    attributes: { label: "InterLLM version, description: 'Output of ./interllm version'" }
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes: { label: "Linux distribution, CPU architecture, RAM" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: "Steps to reproduce" }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: "What you expected and what happened" }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes: { label: "Redacted output of `./interllm doctor` and relevant log lines, render: text" }

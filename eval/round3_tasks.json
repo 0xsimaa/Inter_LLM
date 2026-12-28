@@ -1,0 +1,332 @@
+{
+ "name": "round3",
+ "version": 1,
+ "note": "Written before ANY run on this set; run once on the final code. Different fixture and tasks from dev, heldout and round2.",
+ "tasks": [
+  {
+   "id": "q01",
+   "fixture": "round3_tasklog",
+   "category": "add_method",
+   "prompt": "In tasklog/store.py add a method count_done(self) to TaskStore that returns how many tasks are done.",
+   "expect_files": {
+    "tasklog/store.py": "modify"
+   },
+   "may_change": {
+    "tasklog/store.py": []
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "tasklog/store.py",
+     "name": "TaskStore.count_done",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "tasklog/store.py",
+     "name": "TaskStore.count_done",
+     "any": [
+      "done",
+      "is_open"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q02",
+   "fixture": "round3_tasklog",
+   "category": "add_function",
+   "prompt": "In tasklog/timeutil.py add a function to_minutes(hours) that converts hours to minutes.",
+   "expect_files": {
+    "tasklog/timeutil.py": "modify"
+   },
+   "may_change": {
+    "tasklog/timeutil.py": []
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "tasklog/timeutil.py",
+     "name": "to_minutes",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "tasklog/timeutil.py",
+     "name": "to_minutes",
+     "any": [
+      "\\*\\s*60|60\\s*\\*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q03",
+   "fixture": "round3_tasklog",
+   "category": "modify",
+   "prompt": "In tasklog/reports.py change render so that it joins the lines with ' | ' instead of a newline.",
+   "expect_files": {
+    "tasklog/reports.py": "modify"
+   },
+   "may_change": {
+    "tasklog/reports.py": [
+     "render"
+    ]
+   },
+   "checks": [
+    {
+     "t": "body",
+     "file": "tasklog/reports.py",
+     "name": "render",
+     "any": [
+      "' \\| '|\" \\| \""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q04",
+   "fixture": "round3_tasklog",
+   "category": "docs",
+   "prompt": "Add a 'Time logging' section to README.md explaining that Task.log adds minutes to a task and format_duration shows them as hours and minutes. Keep all existing text.",
+   "expect_files": {
+    "README.md": "modify"
+   },
+   "may_change": {
+    "README.md": []
+   },
+   "checks": [
+    {
+     "t": "text",
+     "file": "README.md",
+     "all": [
+      "Time logging",
+      "log",
+      "format_duration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q05",
+   "fixture": "round3_tasklog",
+   "category": "add_method",
+   "prompt": "Add a method reopen(self) to the Task class in tasklog/models.py that marks the task as not done.",
+   "expect_files": {
+    "tasklog/models.py": "modify"
+   },
+   "may_change": {
+    "tasklog/models.py": []
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "tasklog/models.py",
+     "name": "Task.reopen",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "tasklog/models.py",
+     "name": "Task.reopen",
+     "any": [
+      "done\\s*=\\s*False"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q06",
+   "fixture": "round3_tasklog",
+   "category": "multi_file",
+   "prompt": "Add a function total_minutes(tasks) to tasklog/reports.py that returns the total minutes of all tasks, and mention total_minutes in README.md.",
+   "expect_files": {
+    "tasklog/reports.py": "modify",
+    "README.md": "modify"
+   },
+   "may_change": {
+    "tasklog/reports.py": [],
+    "README.md": []
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "tasklog/reports.py",
+     "name": "total_minutes",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "tasklog/reports.py",
+     "name": "total_minutes",
+     "any": [
+      "minutes"
+     ]
+    },
+    {
+     "t": "text",
+     "file": "README.md",
+     "all": [
+      "total_minutes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q07",
+   "fixture": "round3_tasklog",
+   "category": "cli",
+   "prompt": "In tasklog/cli.py add a subcommand named open that prints render(STORE.open_tasks()).",
+   "expect_files": {
+    "tasklog/cli.py": "modify"
+   },
+   "may_change": {
+    "tasklog/cli.py": [
+     "main"
+    ]
+   },
+   "checks": [
+    {
+     "t": "text",
+     "file": "tasklog/cli.py",
+     "all": [
+      "add_parser\\(\\s*[\\\"']open[\\\"']",
+      "open_tasks\\("
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q08",
+   "fixture": "round3_tasklog",
+   "category": "new_file",
+   "prompt": "Create a new file tests/test_timeutil.py with one test that checks format_duration(75) equals '1h15m'.",
+   "expect_files": {
+    "tests/test_timeutil.py": "add"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "text",
+     "file": "tests/test_timeutil.py",
+     "all": [
+      "format_duration",
+      "1h15m"
+     ]
+    },
+    {
+     "t": "text",
+     "file": "tests/test_timeutil.py",
+     "all": [
+      "def test_"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q09",
+   "fixture": "round3_tasklog",
+   "category": "modify",
+   "prompt": "In tasklog/reports.py make summary_line show the minutes as hours with one decimal, like '(1.5 h)' instead of '(90 min)'.",
+   "expect_files": {
+    "tasklog/reports.py": "modify"
+   },
+   "may_change": {
+    "tasklog/reports.py": [
+     "summary_line"
+    ]
+   },
+   "checks": [
+    {
+     "t": "body",
+     "file": "tasklog/reports.py",
+     "name": "summary_line",
+     "any": [
+      "/\\s*60|to_hours|\\.1f"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "fixture": "round3_tasklog",
+   "category": "add_function",
+   "prompt": "Add a constant DEFAULT_LIMIT = 10 to tasklog/store.py.",
+   "expect_files": {
+    "tasklog/store.py": "modify"
+   },
+   "may_change": {
+    "tasklog/store.py": []
+   },
+   "checks": [
+    {
+     "t": "text",
+     "file": "tasklog/store.py",
+     "all": [
+      "(?m)^DEFAULT_LIMIT\\s*=\\s*10\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "fixture": "round3_tasklog",
+   "category": "multi_file",
+   "prompt": "Add an integer field priority (default 0) to the Task dataclass in tasklog/models.py, and add a function by_priority(tasks) to tasklog/reports.py that returns the tasks sorted by priority, highest first.",
+   "expect_files": {
+    "tasklog/models.py": "modify",
+    "tasklog/reports.py": "modify"
+   },
+   "may_change": {
+    "tasklog/models.py": [],
+    "tasklog/reports.py": []
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "tasklog/reports.py",
+     "name": "by_priority",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "tasklog/reports.py",
+     "name": "by_priority",
+     "any": [
+      "sorted\\(|\\.sort\\("
+     ]
+    },
+    {
+     "t": "text",
+     "file": "tasklog/models.py",
+     "all": [
+      "priority\\s*:\\s*int\\s*=\\s*(0|field\\(default=0\\))"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "fixture": "round3_tasklog",
+   "category": "explain",
+   "prompt": "Explain what tasklog/store.py does. Do not modify any files.",
+   "expect_files": {},
+   "may_change": {},
+   "checks": [
+    {
+     "t": "explain",
+     "terms_any": [
+      "TaskStore",
+      "tasks",
+      "task"
+     ]
+    }
+   ]
+  }
+ ]
+}

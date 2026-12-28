@@ -1,0 +1,653 @@
+{
+ "name": "heldout",
+ "version": 1,
+ "tasks": [
+  {
+   "id": "h01",
+   "fixture": "heldout_library",
+   "category": "add_method",
+   "prompt": "In library/loans.py add a method count_active(self) to LoanDesk that returns how many loans have not been returned.",
+   "expect_files": {
+    "library/loans.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "library/loans.py",
+     "name": "LoanDesk.count_active",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "library/loans.py",
+     "name": "LoanDesk.count_active",
+     "any": [
+      "returned"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h02",
+   "fixture": "heldout_library",
+   "category": "add_function",
+   "prompt": "In library/search.py add a function find_by_isbn(books, isbn) that returns the Book with that isbn, or None if there is none.",
+   "expect_files": {
+    "library/search.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "library/search.py",
+     "name": "find_by_isbn",
+     "min_params": 2,
+     "max_params": 2
+    },
+    {
+     "t": "body",
+     "file": "library/search.py",
+     "name": "find_by_isbn",
+     "any": [
+      "isbn"
+     ]
+    },
+    {
+     "t": "body",
+     "file": "library/search.py",
+     "name": "find_by_isbn",
+     "any": [
+      "None"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h03",
+   "fixture": "heldout_library",
+   "category": "modify",
+   "prompt": "In library/fees.py change late_fee so that it returns 0 when days_late is zero or negative. Keep the signature and the rate behaviour otherwise.",
+   "expect_files": {
+    "library/fees.py": "modify"
+   },
+   "may_change": {
+    "library/fees.py": [
+     "late_fee"
+    ]
+   },
+   "checks": [
+    {
+     "t": "defines",
+     "file": "library/fees.py",
+     "name": "late_fee",
+     "min_params": 1,
+     "max_params": 2
+    },
+    {
+     "t": "body",
+     "file": "library/fees.py",
+     "name": "late_fee",
+     "any": [
+      "<=\\s*0|<\\s*1|max\\("
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h04",
+   "fixture": "heldout_library",
+   "category": "docs",
+   "prompt": "Add a 'Fees' section to README.md explaining that late_fee charges a daily rate (default 0.25) per day late. Keep all existing text.",
+   "expect_files": {
+    "README.md": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "text",
+     "file": "README.md",
+     "all": [
+      "(?i)fees",
+      "0\\.25",
+      "late_fee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h05",
+   "fixture": "heldout_library",
+   "category": "add_method",
+   "prompt": "In library/books.py add a method is_available(self) to Book that returns True when copies is greater than zero.",
+   "expect_files": {
+    "library/books.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "library/books.py",
+     "name": "Book.is_available",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "library/books.py",
+     "name": "Book.is_available",
+     "any": [
+      "copies"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h06",
+   "fixture": "heldout_library",
+   "category": "multi_file",
+   "prompt": "Add a function max_fee(days_late, cap=10.0) to library/fees.py that returns late_fee(days_late) but never more than cap, and mention max_fee in README.md.",
+   "expect_files": {
+    "library/fees.py": "modify",
+    "README.md": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "library/fees.py",
+     "name": "max_fee",
+     "min_params": 1,
+     "max_params": 2
+    },
+    {
+     "t": "body",
+     "file": "library/fees.py",
+     "name": "max_fee",
+     "any": [
+      "min\\(|cap"
+     ]
+    },
+    {
+     "t": "text",
+     "file": "README.md",
+     "all": [
+      "max_fee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h07",
+   "fixture": "heldout_library",
+   "category": "cli",
+   "prompt": "In library/cli.py add a subcommand named overdue that prints desk.overdue(today) where today is a required integer argument.",
+   "expect_files": {
+    "library/cli.py": "modify"
+   },
+   "may_change": {
+    "library/cli.py": [
+     "main"
+    ]
+   },
+   "checks": [
+    {
+     "t": "text",
+     "file": "library/cli.py",
+     "all": [
+      "add_parser\\(\\s*[\\\"']overdue[\\\"']",
+      "overdue\\("
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h08",
+   "fixture": "heldout_library",
+   "category": "new_file",
+   "prompt": "Create a new file tests/test_search.py with one test function that checks find_by_author returns only the books by that author.",
+   "expect_files": {
+    "tests/test_search.py": "add"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "text",
+     "file": "tests/test_search.py",
+     "all": [
+      "find_by_author",
+      "def test_"
+     ]
+    },
+    {
+     "t": "defines",
+     "file": "tests/test_search.py",
+     "name": "test_find_by_author",
+     "min_params": 0,
+     "max_params": 0,
+     "optional_name": true
+    }
+   ]
+  },
+  {
+   "id": "h09",
+   "fixture": "heldout_library",
+   "category": "modify",
+   "prompt": "In library/search.py make find_by_title case-insensitive.",
+   "expect_files": {
+    "library/search.py": "modify"
+   },
+   "may_change": {
+    "library/search.py": [
+     "find_by_title"
+    ]
+   },
+   "checks": [
+    {
+     "t": "body",
+     "file": "library/search.py",
+     "name": "find_by_title",
+     "any": [
+      "lower\\(\\)|casefold\\(\\)|re\\.I"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10",
+   "fixture": "heldout_library",
+   "category": "add_method",
+   "prompt": "In library/loans.py add a method is_checked_out(self, isbn) to LoanDesk that returns True if any unreturned loan has that isbn.",
+   "expect_files": {
+    "library/loans.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "library/loans.py",
+     "name": "LoanDesk.is_checked_out",
+     "min_params": 2,
+     "max_params": 2
+    },
+    {
+     "t": "body",
+     "file": "library/loans.py",
+     "name": "LoanDesk.is_checked_out",
+     "any": [
+      "isbn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11",
+   "fixture": "heldout_library",
+   "category": "multi_file",
+   "prompt": "Add an integer field year (default 0) to the Book dataclass in library/books.py, and add a function find_by_year(books, year) to library/search.py.",
+   "expect_files": {
+    "library/books.py": "modify",
+    "library/search.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "text",
+     "file": "library/books.py",
+     "all": [
+      "year\\s*:\\s*int\\s*=\\s*0"
+     ]
+    },
+    {
+     "t": "defines",
+     "file": "library/search.py",
+     "name": "find_by_year",
+     "min_params": 2,
+     "max_params": 2
+    },
+    {
+     "t": "body",
+     "file": "library/search.py",
+     "name": "find_by_year",
+     "any": [
+      "year"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h12",
+   "fixture": "heldout_library",
+   "category": "explain",
+   "prompt": "Explain how late fees are calculated in this repository. Do not modify any files.",
+   "expect_files": {},
+   "may_change": {},
+   "checks": [
+    {
+     "t": "explain",
+     "terms_any": [
+      "rate",
+      "0.25",
+      "days"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t01",
+   "fixture": "heldout_textkit",
+   "category": "add_function",
+   "prompt": "In textkit/clean.py add a function collapse_newlines(text) that replaces any run of three or more newlines with exactly two newlines.",
+   "expect_files": {
+    "textkit/clean.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "textkit/clean.py",
+     "name": "collapse_newlines",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "textkit/clean.py",
+     "name": "collapse_newlines",
+     "any": [
+      "re\\.sub|replace"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t02",
+   "fixture": "heldout_textkit",
+   "category": "add_function",
+   "prompt": "In textkit/stats.py add a function unique_words(text) that returns a sorted list of the distinct lowercase words in text.",
+   "expect_files": {
+    "textkit/stats.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "textkit/stats.py",
+     "name": "unique_words",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "textkit/stats.py",
+     "name": "unique_words",
+     "any": [
+      "sorted\\("
+     ]
+    },
+    {
+     "t": "body",
+     "file": "textkit/stats.py",
+     "name": "unique_words",
+     "any": [
+      "lower\\(\\)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t03",
+   "fixture": "heldout_textkit",
+   "category": "modify",
+   "prompt": "In textkit/wrap.py change the default width of wrap_text from 40 to 60.",
+   "expect_files": {
+    "textkit/wrap.py": "modify"
+   },
+   "may_change": {
+    "textkit/wrap.py": [
+     "wrap_text"
+    ]
+   },
+   "checks": [
+    {
+     "t": "default",
+     "file": "textkit/wrap.py",
+     "name": "wrap_text",
+     "param": "width",
+     "value": 60
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "fixture": "heldout_textkit",
+   "category": "docs",
+   "prompt": "Add an 'Installation' section to README.md that says to install with pip install -e . . Keep all existing text.",
+   "expect_files": {
+    "README.md": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "text",
+     "file": "README.md",
+     "all": [
+      "(?i)installation",
+      "pip install"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "fixture": "heldout_textkit",
+   "category": "add_function",
+   "prompt": "In textkit/io.py add a function count_lines(path) that returns the number of lines in the file at path.",
+   "expect_files": {
+    "textkit/io.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "textkit/io.py",
+     "name": "count_lines",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "textkit/io.py",
+     "name": "count_lines",
+     "any": [
+      "len\\(|sum\\(|open\\(|read_lines"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "fixture": "heldout_textkit",
+   "category": "multi_file",
+   "prompt": "Add a function to_kebab(text) to textkit/clean.py that converts text to lowercase words joined by hyphens, and mention to_kebab in README.md.",
+   "expect_files": {
+    "textkit/clean.py": "modify",
+    "README.md": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "textkit/clean.py",
+     "name": "to_kebab",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "textkit/clean.py",
+     "name": "to_kebab",
+     "any": [
+      "lower\\(\\)"
+     ]
+    },
+    {
+     "t": "text",
+     "file": "README.md",
+     "all": [
+      "to_kebab"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "fixture": "heldout_textkit",
+   "category": "cli",
+   "prompt": "In textkit/cli.py add a subcommand named unique that takes a path and prints the distinct words in the file using a function unique_words imported from textkit.stats.",
+   "expect_files": {
+    "textkit/cli.py": "modify"
+   },
+   "may_change": {
+    "textkit/cli.py": [
+     "main"
+    ]
+   },
+   "checks": [
+    {
+     "t": "text",
+     "file": "textkit/cli.py",
+     "all": [
+      "add_parser\\(\\s*[\\\"']unique[\\\"']",
+      "unique_words"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "fixture": "heldout_textkit",
+   "category": "new_file",
+   "prompt": "Create a new file textkit/constants.py that defines DEFAULT_WIDTH = 40 and MAX_LINE = 120.",
+   "expect_files": {
+    "textkit/constants.py": "add"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "text",
+     "file": "textkit/constants.py",
+     "all": [
+      "DEFAULT_WIDTH\\s*=\\s*40",
+      "MAX_LINE\\s*=\\s*120"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t09",
+   "fixture": "heldout_textkit",
+   "category": "modify",
+   "prompt": "In textkit/stats.py change the default n of most_common from 3 to 5.",
+   "expect_files": {
+    "textkit/stats.py": "modify"
+   },
+   "may_change": {
+    "textkit/stats.py": [
+     "most_common"
+    ]
+   },
+   "checks": [
+    {
+     "t": "default",
+     "file": "textkit/stats.py",
+     "name": "most_common",
+     "param": "n",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "fixture": "heldout_textkit",
+   "category": "new_file",
+   "prompt": "Create a new file tests/test_stats.py with one test that checks word_count('a b c') equals 3.",
+   "expect_files": {
+    "tests/test_stats.py": "add"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "text",
+     "file": "tests/test_stats.py",
+     "all": [
+      "word_count",
+      "3"
+     ]
+    },
+    {
+     "t": "text",
+     "file": "tests/test_stats.py",
+     "all": [
+      "def test_"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "fixture": "heldout_textkit",
+   "category": "multi_file",
+   "prompt": "Add a function char_count(text) to textkit/stats.py that returns the number of characters, and import it in textkit/__init__.py.",
+   "expect_files": {
+    "textkit/stats.py": "modify",
+    "textkit/__init__.py": "modify"
+   },
+   "may_change": {},
+   "checks": [
+    {
+     "t": "defines",
+     "file": "textkit/stats.py",
+     "name": "char_count",
+     "min_params": 1,
+     "max_params": 1
+    },
+    {
+     "t": "body",
+     "file": "textkit/stats.py",
+     "name": "char_count",
+     "any": [
+      "len\\("
+     ]
+    },
+    {
+     "t": "text",
+     "file": "textkit/__init__.py",
+     "all": [
+      "char_count"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "fixture": "heldout_textkit",
+   "category": "explain",
+   "prompt": "Explain what most_common returns. Do not modify any files.",
+   "expect_files": {},
+   "may_change": {},
+   "checks": [
+    {
+     "t": "explain",
+     "terms_any": [
+      "count",
+      "common",
+      "tuple",
+      "list"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+# InterLLM does not require Docker. This file only protects anyone who builds an image from this tree.
+.git
+.env
+.env.*
+*.env
+*.key
+*.pem
+.venv/
+node_modules/
+data/
+*.gguf
+*.db
+*.log
